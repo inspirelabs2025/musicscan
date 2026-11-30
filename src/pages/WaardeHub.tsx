@@ -54,6 +54,10 @@ const WaardeHub: React.FC = () => {
           Scan je exemplaar
         </Link>
 
+        {media === 'lp' ? (
+          <h2 className="text-2xl font-bold mt-10">Waarde lp opzoeken via het catalogusnummer</h2>
+        ) : null}
+
         {copy.sections.map((s) => (
           <section key={s.h} className="mt-10">
             <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-primary mb-2">{s.h}</h2>

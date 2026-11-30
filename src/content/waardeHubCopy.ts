@@ -18,9 +18,9 @@ export const WAARDE_HUB_COPY: Record<Media, {
   linksHeading: string;
 }> = {
   lp: {
-    title: 'Waarde van je lp opzoeken en bepalen | MusicScan',
+    title: 'Waarde lp opzoeken: wat is je plaat waard? | MusicScan',
     description:
-      'Waarde van je lp (langspeelplaat) opzoeken? De prijs hangt af van de persing en de conditie, niet van het album. Zo lees je het catalogusnummer en de matrixcode van je plaat.',
+      'Wat is je lp waard? Zoek de waarde op via het catalogusnummer en de matrixcode, of scan je plaat gratis en zie direct de marktprijs per persing.',
     h1: 'Wat is je lp waard?',
     intro: [
       'De vraag "wat is deze plaat waard" heeft zelden één antwoord. Van een bekend album bestaan al snel honderden uitgaven: een eerste persing uit het land van herkomst, licentiepersingen voor andere markten, heruitgaven, jubileumedities, kleurvinyl. Tussen de goedkoopste en de duurste daarvan zit vaak een factor tien of meer, en het verschil zit niet in de muziek maar in welk exemplaar je in handen hebt.',

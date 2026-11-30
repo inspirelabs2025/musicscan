@@ -55,6 +55,12 @@ export default function ValueLanding() {
             {copy.heading}
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{copy.intro}</p>
+          {locale === 'nl' ? (
+            <p>
+              <Link to="/waarde/lp" className="text-primary underline">waarde van je lp opzoeken</Link>{' · '}
+              <Link to="/waarde/cd" className="text-primary underline">waarde van je cd opzoeken</Link>
+            </p>
+          ) : null}
           <div className="flex flex-wrap justify-center gap-3 mt-8">
             <Button asChild size="lg">
               <Link to="/quick-price-check">{copy.ctaPrimary}</Link>

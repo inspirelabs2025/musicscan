@@ -62,7 +62,7 @@ export const CORE_SEO: Record<CorePageKey, Record<Locale, CoreSeoEntry>> = {
   },
   value: {
     nl: {
-      title: 'Waarde van je platen gratis opzoeken | MusicScan',
+      title: 'Wat zijn je platen waard? Gratis taxatie per scan | MusicScan',
       description:
         'Wat is je vinyl, lp of cd waard? Begin gratis: scan je platen en zie direct de actuele marktprijs per persing en conditie, zodat je nooit te goedkoop verkoopt.',
       keywords: 'waarde vinyl, lp waarde bepalen, waarde lp opzoeken, platen taxeren, wat is mijn plaat waard, cd waarde',

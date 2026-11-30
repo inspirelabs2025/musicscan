@@ -197,6 +197,7 @@ function renderHub(mod, slug, copy, rows) {
     `<nav aria-label="kruimelpad"><a href="${SITE}/">MusicScan</a> &rsaquo; <a href="${SITE}/waarde-van-je-platen">Waarde van je platen</a> &rsaquo; <span>${escapeText(copy.h1)}</span></nav>` +
     `<h1>${escapeText(copy.h1)}</h1>` +
     copy.intro.map((p) => `<p>${escapeText(p)}</p>`).join('') +
+    (slug === 'lp' ? `<h2>Waarde lp opzoeken via het catalogusnummer</h2>` : '') +
     copy.sections.map((s) => `<section><h2>${escapeText(s.h)}</h2>${s.p.map((p) => `<p>${escapeText(p)}</p>`).join('')}</section>`).join('') +
     `<section><h2>${escapeText(copy.linksHeading)}</h2>${albumList(mod, rows, true)}</section>` +
     faqHtml('Veelgestelde vragen', copy.faq) +
@@ -207,6 +208,9 @@ function renderHub(mod, slug, copy, rows) {
 
 function renderLanding(mod, key, copy, rows) {
   const parts = [`<h1>${escapeText(copy.heading)}</h1>`, `<p>${escapeText(copy.intro)}</p>`];
+  if (key === 'value') {
+    parts.push(`<p><a href="${SITE}/waarde/lp">waarde van je lp opzoeken</a> · <a href="${SITE}/waarde/cd">waarde van je cd opzoeken</a></p>`);
+  }
   parts.push(...copy.steps.map((s) => `<section><h2>${escapeText(s.title)}</h2><p>${escapeText(s.body)}</p></section>`));
   if (key === 'value') {
     parts.push(

@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -125,15 +124,7 @@ export const ChristmasSocks = () => {
   const displaySocks = socks || [];
   const hasSocks = displaySocks.length > 0;
 
-  useEffect(() => {
-    if (!isAdmin) return;
-    if (!hasSocks) return;
-
-    const key = 'christmas_socks_regen_once';
-    if (sessionStorage.getItem(key) === 'true') return;
-    sessionStorage.setItem(key, 'true');
-    regenerate.mutate();
-  }, [isAdmin, hasSocks]);
+  // Kerstsokken worden niet meer automatisch opnieuw gegenereerd.
 
 
   if (isLoading) {

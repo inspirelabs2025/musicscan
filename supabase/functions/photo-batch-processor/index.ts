@@ -1,6 +1,9 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// T-shirts en sokken worden niet meer gegenereerd; zet op true om ze terug te zetten.
+const TSHIRTS_AND_SOCKS_ENABLED = false;
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -266,8 +269,8 @@ async function processPhotoBatch(
       results.errors.push({ job: 'canvas', error: error.message });
     }
 
-    // Job 9: Generate T-shirt design + 7 variants
-    try {
+    // Job 9: T-shirts staan uit (geen AI-generatie meer voor T-shirts)
+    if (TSHIRTS_AND_SOCKS_ENABLED) try {
       await updateProgress(8, 'Generating T-shirt design + 7 styles...');
       
       // First generate base T-shirt design
@@ -340,8 +343,8 @@ async function processPhotoBatch(
       results.errors.push({ job: 'tshirt', error: error.message });
     }
 
-    // Job 10: Generate Socks (Pop Art Posterize) with retry logic
-    try {
+    // Job 10: Sokken staan uit (geen AI-generatie meer voor sokken)
+    if (TSHIRTS_AND_SOCKS_ENABLED) try {
       await updateProgress(9, 'Generating socks design (pop art)...');
       
       let socksData = null;
